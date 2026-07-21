@@ -1,59 +1,77 @@
-# :two_hearts: Health Care Chat-Bot 🤖
-Project for the 6th Semester Subject -> Machine Learning
+# 🩺 HealthCare Chatbot & Diagnostic Assistant
 
-Health Care Chat-Bot is a Healthcare Domain Chatbot to simulate the predictions of a General Physician.
+An intelligent, interactive healthcare assistant powered by Machine Learning (Decision Tree Classifier) that predicts potential diseases based on user symptoms, calculates confidence metrics, and recommends specialized doctors with direct booking links.
 
-## :page_with_curl: Brief
-Through chatbots one can communicate with text or voice interface and get reply through artificial intelligence
+---
 
-Typically, a chat bot will communicate with a real person. 
-Chat bots are used in applications such as 
+## 🌟 Features
 
-1. E-commerce customer service,
-2. Call centres, 
-3. Internet gaming. 
+- **Machine Learning Core**: Trains a `DecisionTreeClassifier` on 132 distinct symptoms to predict 41 different diseases.
+- **Dynamic Interactive Diagnostic Flow**: Traverses the decision tree step-by-step, asking the user questions about symptoms in real-time.
+- **Confidence Level Metric**: Computes diagnosis confidence by comparing reported symptoms to the expected symptoms of the predicted disease.
+- **Doctor Recommendation & Appointment Booking**: Recommends a specialist matching the diagnosis (Dermatologist, ENT, General Physician, Gynecologist, Ayurveda, etc.) and provides clickable links to book appointments.
+- **Secure Local Authentication**: Integrated login and registration system with user records stored securely in a local `users/` directory.
+- **Premium User Interface**: Modern Dark Theme GUI built using `tkinter` with responsive button hover effects and scrollable formatted text logs.
+- **Dual Interfaces**: Fully functional GUI (Tkinter) and CLI/Console mode.
 
-Chatbots are programs built to automatically engage with received messages. Chatbots can be programmed to respond the same way each time, to respond differently to messages containing certain keywords and even to use machine learning to adapt their responses to fit the situation. 
-A developing number of hospitals, nursing homes, and even private centres, presently utilize online Chatbots for human services on their sites. These bots connect with potential patients visiting the site, helping them discover specialists, booking their appointments, and getting them access to the correct treatment. 
-In any case, the utilization of artificial intelligence in an industry where individuals’ lives could be in question, still starts misgivings in individuals. It brings up issues about whether the task mentioned above ought to be assigned to human staff. This healthcare chatbot system will help hospitals to provide healthcare support online 24 x 7, it answers deep as well as general questions. It also helps to generate leads and automatically delivers the information of leads to sales. By asking the questions in series it helps patients by guiding what exactly he/she is looking for. 
+---
 
-## :card_index: Features
-- Register Screen.
-- Sign-in Screen.
-- Generates database for user login system.
-- Offers you a GUI Based Chatbot for patients for diagnosing. [A pragmatic Approach for Diagnosis]
-- Reccomends an appropriate doctor to you for the following symptom.
+## 📂 Project Structure
 
-## :scroll: Modules Used
-Our	program	uses	a	number	of	python	modules	to	work	properly:
+- **`QuestionDiagonosisTkinter.py`**: The main GUI application featuring account registration, login, and the interactive graphical chatbot dashboard.
+- **`healthcare_chatbotConsole.py`**: A console-based terminal interface for diagnostic traversal.
+- **`newlogin.py`**: Alternative standalone prototype for the Tkinter login/signup flow.
+- **`Training.csv`**: Training dataset containing 4920 entries of 41 diseases and 132 symptoms.
+- **`Testing.csv`**: Testing dataset containing 42 entries for model evaluation.
+- **`doctors_dataset.csv`**: Doctor database containing profile links from Practo, parsed dynamically to categorize doctors by specialty.
+- **`.gitignore`**: Excludes temporary caches (`__pycache__/`) and local user credentials (`users/`) from version control.
 
-1. tkinter 
-1. os
-1. webbrowser
-1. numpy
-1. pandas
-1. matplotlib
+---
 
-## :white_square_button: Installation 
-Install the following package by typing the following in CMD
+## 🛠️ Installation & Setup
 
-- `pip install numpy`
-- `pip install pandas`
-- `pip install matplotlib`
+### Prerequisites
+Make sure you have Python 3.x installed on your system.
 
-To make sure it is installed correctly, open IDLE and execute :
+### Install Dependencies
+Install the required packages using pip:
 
-- `import numpy`
-- `import pandas`
-- `import matplotlib`
+```bash
+pip install numpy pandas scikit-learn matplotlib
+```
 
-If no errors appeared then the installation is done correctly.
-Then, Go to your directory and run the file `QuestionDiagonosisTkinter.py`
+*(Note: `tkinter` is included by default with most Python installations. If you are on Linux and it is missing, install it via `sudo apt-get install python3-tk`.)*
 
+### Run the Application
 
-## :suspect: Project Members
+#### 1. GUI Mode (Recommended)
+To run the full-featured, dark-themed GUI application:
+```bash
+python QuestionDiagonosisTkinter.py
+```
 
-- [Aryan Veturekar](https://github.com/aryanveturekar)
-- [Himanshu Singh](https://github.com/himanshusiingh)
-- [Danish Shaikh](https://github.com/danishsshaikh)
+#### 2. Console Mode
+To run the terminal-based interactive chatbot:
+```bash
+python healthcare_chatbotConsole.py
+```
+
+---
+
+## 🧠 Technical Workflow
+
+1. **Dataset Ingestion**: The system loads the training dataset (`Training.csv`) consisting of symptom columns and a prognosis column.
+2. **Model Training**: It splits features and labels, applies `LabelEncoder` to prognosis values, and trains a `DecisionTreeClassifier` (using `scikit-learn`).
+3. **Traversal Algorithm**:
+   - The interactive flow starts at the root node.
+   - At each decision node, the bot asks the user if they experience the split feature (symptom).
+   - Based on 'Yes' or 'No', it traverses left or right in the tree.
+   - Once a leaf node is reached, the prognosis is determined.
+4. **Confidence Computation**:
+   $$\text{Confidence Level} = \frac{\text{Number of Reported Symptoms}}{\text{Number of Common Symptoms of the Predicted Disease}}$$
+5. **Doctor Referral**:
+   - Doctors are parsed from `doctors_dataset.csv`.
+   - The script matches the predicted disease to a specialization (e.g. `GERD` $\rightarrow$ `General Physician`, `Acne` $\rightarrow$ `Dermatologist`).
+   - A doctor is selected and a clickable hyperlink to book an appointment on Practo is shown.
+
 
